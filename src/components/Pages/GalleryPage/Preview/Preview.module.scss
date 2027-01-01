@@ -1,7 +1,9 @@
 .Preview {
   $size: 270px;
   position: relative;
-  flex: 1 0 auto;
+  // The place is reserved before the image is loaded
+  flex: 1 0 clamp(180px, calc(#{$size} * var(--ratio)), 540px);
+  max-width: calc(100% - 16px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,13 +13,33 @@
   overflow: hidden;
   margin: 8px;
   border-radius: 25px;
+  background-color: #1a1d21;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #ffffff14, transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  &.loaded::before {
+    content: none;
+  }
+
+  &.loaded img {
+    opacity: 1;
+  }
 
   img {
+    position: relative;
     flex: 1 0 auto;
     height: $size;
     width: 100%;
     object-fit: cover;
-    transition: all 1s ease-out;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
   }
 
   .description {
@@ -68,5 +90,17 @@
 
   .text {
     text-align: left;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Preview::before {
+    animation: none;
   }
 }

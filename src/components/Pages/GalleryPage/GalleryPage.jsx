@@ -2,16 +2,16 @@ import React from 'react';
 import Preview from './Preview/Preview';
 import ErrorBoundry from '../../ErrorBoundry/ErrorBoundry';
 import withData from '../../hoc-helpers/withData';
+import { normalizeImage } from '../../../utils/galleryUtils';
 import styles from './GalleryPage.module.scss';
 
 const GalleryPage = ({ data }) => {
   const { collection } = data;
   const { items } = collection;
 
-  const images = items.map(({ links, data }) => ({
-    ...data[0],
-    url: links[0].href,
-  }));
+  const images = items
+    .filter(({ links }) => links?.length)
+    .map(normalizeImage);
 
   return (
     <ErrorBoundry>
