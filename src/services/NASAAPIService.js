@@ -1,10 +1,12 @@
 import { normalizePicture } from '../utils/apodUtils';
+import { normalizeArticle } from '../utils/articleUtils';
 
 export default class NASAAPIService {
   _apiPicture = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic/';
   _apiImages = 'https://images-api.nasa.gov/search?media_type=image&page=1';
-  _apiTransfer = 'https://api.nasa.gov/techtransfer/patent/';
-  _apiKey = 'Z1FMxuzDUZu2v1JXYMHQSg40SzLpgua05AfFeELa';
+  // 2827 is the "Technology Transfer & Spinoffs" category
+  _apiTransfer = 'https://www.nasa.gov/wp-json/wp/v2/posts?categories=2827&per_page=20' +
+    '&_embed=wp:featuredmedia,wp:term&_fields=id,title,content,link,_links,_embedded';
 
   getResource = async (url) => {
     const result = await fetch(url);
@@ -26,7 +28,9 @@ export default class NASAAPIService {
   }
 
   getTransfer = async () => {
-    return this.getResource(`${this._apiTransfer}?api_key=${this._apiKey}`);
+    const articles = await this.getResource(this._apiTransfer);
+
+    return { results: articles.map(normalizeArticle) };
   }
 
   getImages = async () => {

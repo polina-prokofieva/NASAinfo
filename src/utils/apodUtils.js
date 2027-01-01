@@ -1,27 +1,13 @@
-const parseHTML = (html) =>
-  new DOMParser().parseFromString(html || '', 'text/html');
-
-// Only absolute https links are used from the HTML sent by the API
-const toSafeUrl = (url) => {
-  if (!url) {
-    return null;
-  }
-
-  const fullUrl = url.startsWith('//') ? `https:${url}` : url;
-
-  return fullUrl.startsWith('https://') ? fullUrl : null;
-};
+import { parseHTML, htmlToText, toSafeUrl } from './htmlUtils';
 
 // `dynamicimage` links are previews (up to 1280px), `content/dam` are originals
 const toOriginalUrl = (url) =>
   url && url.replace('/dynamicimage/assets/', '/content/dam/');
 
-const getText = (html) => parseHTML(html).body.textContent
-  .replace(/^\s*Explanation:\s*/, '')
-  .replace(/\s*Tomorrow['’]s (picture|image):[\s\S]*$/, '')
-  .replace(/\s+/g, ' ')
-  .replace(/ ([.,;:!?)])/g, '$1')
-  .trim();
+const getText = (html) => htmlToText(html)
+  .replace(/^Explanation:\s*/, '')
+  .replace(/\s*Tomorrow['’]s (picture|image):.*$/, '')
+  .replace(/ ([.,;:!?)])/g, '$1');
 
 // The API gives the picture itself only inside of `basic_html`:
 // `url` is a link to the article, `hdurl` may be a generic thumbnail

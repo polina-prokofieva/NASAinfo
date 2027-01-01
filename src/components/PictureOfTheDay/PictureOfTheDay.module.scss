@@ -54,6 +54,8 @@
     article {
       max-height: 325px;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: peru transparent;
     }
 
     p {
