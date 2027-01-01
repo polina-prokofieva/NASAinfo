@@ -8,23 +8,32 @@ const withData = (View) => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
 
-    const onDataLoaded = (data) => {
-      setData(data);
-      setLoading(false);
-      setError(false);
-    };
-
-    const onError = () => {
-      setError(true);
-      setLoading(false);
-    };
-  
     useEffect(() => {
+      // Answers to outdated requests are ignored
+      let isActual = true;
+
+      setLoading(true);
+      setError(false);
+
       getData()
-        .then(onDataLoaded)
-        .catch(onError);
+        .then(data => {
+          if (isActual) {
+            setData(data);
+            setLoading(false);
+          }
+        })
+        .catch(() => {
+          if (isActual) {
+            setError(true);
+            setLoading(false);
+          }
+        });
+
+      return () => {
+        isActual = false;
+      };
     }, [getData]);
-    
+
     if (loading) {
       return <Spinner />;
     }
@@ -33,7 +42,7 @@ const withData = (View) => {
       return <Error />;
     }
 
-    return <View data={data} />;
+    return <View data={data} getData={getData} />;
   }
 };
 

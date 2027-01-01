@@ -8,11 +8,13 @@ const withRenderAnimation = (View) => {
     const [rendered, setRendered] = useState(false);
 
     useEffect(() => {
-      setTimeout(
+      const timer = setTimeout(
         () => setRendered(true),
         delay
       );
-    }, []);
+
+      return () => clearTimeout(timer);
+    }, [delay]);
 
     const viewProps = {
       ...otherProps,

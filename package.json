@@ -1,49 +1,29 @@
 {
-  "homepage": "https://polina-prokofieva.github.io/NASAinfo",
   "name": "nasa_app",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.4.0",
-    "@testing-library/user-event": "^7.2.1",
-    "classnames": "^2.3.1",
-    "node-sass": "^4.14.1",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-redux": "^7.2.0",
-    "react-router-dom": "^5.1.2",
-    "react-scripts": "3.3.1",
-    "react-select": "^3.1.0",
-    "redux": "^4.0.5"
+  "type": "module",
+  "homepage": "https://polina-prokofieva.github.io/NASAinfo",
+  "engines": {
+    "node": ">=22.12.0"
   },
   "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "deploy": "gh-pages -d build"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "classnames": "^2.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "gh-pages": "^2.2.0"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com/"
+    "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
+    "sass": "^1.109.0",
+    "vite": "^8.4.6"
   }
 }

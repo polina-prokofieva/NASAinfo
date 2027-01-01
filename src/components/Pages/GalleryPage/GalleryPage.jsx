@@ -18,7 +18,7 @@ const GalleryPage = ({ data }) => {
       <main className={styles.GalleryPage}>
         <ul className={styles.content}>
           { images.map((image) => <Preview
-            key={image.title}
+            key={image.nasa_id}
             { ...image }
           />) }
         </ul>

@@ -1,37 +1,37 @@
 import React, { useState, useCallback } from 'react';
 import PictureOfTheDay from '../../PictureOfTheDay/PictureOfTheDay';
-import { today, getNextDay, getPrevDay, formatDate } from '../../../utils/dateUtils';
+import withData from '../../hoc-helpers/withData';
+import DateSwitcher from './DateSwitcher/DateSwitcher';
+import { getNextDay, getPrevDay, formatDate, parseDate } from '../../../utils/dateUtils';
 import styles from './HomePage.module.scss';
 
-const SwitchDayContext = React.createContext();
+const firstDate = parseDate('1995-06-16');
 
-const HomePage = ({ getData }) => {
-  const [date, setDate] = useState(today);
+// `data` is the latest picture: today's one may be not published yet
+const HomePage = ({ data: latest, getData }) => {
+  const latestDate = parseDate(latest.date);
+  const [date, setDate] = useState(latestDate);
+
+  const day = formatDate(date);
+  const isLatest = day === formatDate(latestDate);
 
   const memoizedGetData = useCallback(
-    () => getData(formatDate(date)),
-    [date]
+    () => isLatest ? Promise.resolve(latest) : getData(day),
+    [day, isLatest, latest, getData]
   );
-
-  const toPrevDay = () => { 
-    setDate(prev => getPrevDay(prev)); 
-  };
- 
-  const toNextDay = () => { 
-    setDate(prev => getNextDay(prev)); 
-  };
-
-  const contextValues = { date, toPrevDay, toNextDay };
 
   return (
     <main className={styles.HomePage} id="homePage">
-      <SwitchDayContext.Provider value={contextValues}>
-        <PictureOfTheDay getData={memoizedGetData} />
-      </SwitchDayContext.Provider>
+      <DateSwitcher
+        date={date}
+        hasPrev={date > firstDate}
+        hasNext={!isLatest}
+        toPrevDay={() => setDate(getPrevDay)}
+        toNextDay={() => setDate(getNextDay)}
+      />
+      <PictureOfTheDay getData={memoizedGetData} />
     </main>
   );
 };
 
-export default HomePage;
-
-export { SwitchDayContext };
+export default withData(HomePage);

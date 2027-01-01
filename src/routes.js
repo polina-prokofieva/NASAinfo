@@ -11,8 +11,7 @@ const routes = [
     path: '/',
     name: 'Home',
     component: HomePage,
-    getData: nasaService.getPictureOfTheDay,
-    exact: true
+    getData: nasaService.getPictureOfTheDay
   }, {
     name: 'Home',
     component: HomePage,
@@ -35,6 +34,4 @@ routes.forEach(page => {
   page.path = page.path || `/${page.name.toLowerCase()}`;
 });
 
-const topRoutes = routes.filter(route => route.top);
-
-export { routes, topRoutes };
+export { routes };

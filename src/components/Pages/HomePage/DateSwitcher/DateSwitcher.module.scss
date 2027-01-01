@@ -1,0 +1,33 @@
+.DateSwitcher {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding: 15px 2vw 0;
+  background-color: #000000dd;
+  color: peru;
+
+  .date {
+    width: 200px;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  button {
+    padding: 8px 10px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+}
