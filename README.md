@@ -1,70 +1,61 @@
-Project deployed on [https://polina-prokofieva.github.io/NASAinfo](https://polina-prokofieva.github.io/NASAinfo).
+# NASAinfo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React app that shows pictures and stories from NASA's public APIs.
 
-## Available Scripts
+**[Open the site](https://polina-prokofieva.github.io/NASAinfo/)**
 
-In the project directory, you can run:
+## About the project
 
-### `npm start`
+This is an old pet project. I wrote it by hand in 2020–2021 while working with React, Redux and public APIs.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+By 2027 it could no longer be installed on a current Node version, and two of its three pages were broken because NASA had shut down or moved the APIs. In January 2027 I brought it back to life with the help of [Claude](https://claude.ai): the main bugs were fixed and the dependencies were updated.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+The project is complete, and no further development is planned.
 
-### `npm test`
+## Pages
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Home**: the Astronomy Picture of the Day. You can go back day by day to June 1995. Some days have a video instead of a picture.
+- **Gallery**: 100 images from the NASA Image and Video Library. Hover over an image to read about it.
+- **Transfer**: the latest stories about NASA technologies used on Earth. More of them appear as you scroll.
 
-### `npm run build`
+## Built with
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React 19 and React Router 7
+- Sass with CSS Modules
+- Vite
+- GitHub Pages
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+## Data sources
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+No API key is needed.
 
-### `npm run eject`
+| Page | API |
+|---|---|
+| Home | [APOD on science.nasa.gov](https://science.nasa.gov/wp-json/wp/v2/apod-basic/?per_page=1) |
+| Gallery | [NASA Image and Video Library](https://images.nasa.gov/) |
+| Transfer | [Technology Transfer & Spinoffs articles on nasa.gov](https://www.nasa.gov/wp-json/wp/v2/posts?categories=2827) |
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Running locally
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+You need Node.js 22.12 or newer.
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```
+npm install
+npm start
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Then open http://localhost:3000/NASAinfo/.
 
-## Learn More
+Other commands:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- `npm run build` builds the site into the `build` folder
+- `npm run preview` serves the built site locally
+- `npm run deploy` builds the site and publishes it to GitHub Pages
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Credits
 
-### Code Splitting
+Images and texts come from NASA and the authors credited there. Some Astronomy Pictures of the Day are copyrighted by their authors.
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+Background image of Jupiter: NASA/JPL-Caltech/SwRI/MSSS, processing by Kevin Gill.
 
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+This project is not affiliated with NASA.
