@@ -67,6 +67,11 @@
     }
   }
 
+  .text a {
+    font-size: inherit;
+    white-space: nowrap;
+  }
+
   .category {
     text-align: right;
 

@@ -8,10 +8,10 @@ import styles from './TransferPage.module.scss';
 const TransferPage = ({ data }) => {
   const { results } = data;
   const onlyFullData = useMemo(() => results.filter(post =>
-    post[0] && post[2] && post[3] && post[10]
+    post.id && post.title && post.text && post.image
   ), [results]);
   
-  const [posts, setPosts] = useState([onlyFullData[0]]);
+  const [posts, setPosts] = useState(onlyFullData.slice(0, 1));
   const isPlaceholder = posts.length < onlyFullData.length;
 
   const onScroll = useCallback(() => {
@@ -42,11 +42,12 @@ const TransferPage = ({ data }) => {
       <main className={ styles.TransferPage }>
         { posts.map(post => (
           <TransferArticle
-            key={post[0]}
-            title={post[2]}
-            text={post[3]}
-            category={post[5]}
-            image={post[10]}
+            key={post.id}
+            title={post.title}
+            text={post.text}
+            category={post.category}
+            image={post.image}
+            link={post.link}
           />
         ))}
         { isPlaceholder && <div className={styles.placeholder}></div> }
