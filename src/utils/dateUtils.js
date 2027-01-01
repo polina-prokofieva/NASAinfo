@@ -1,20 +1,26 @@
 const twoDigits = (n) => `${n < 10 ? '0' : ''}${n}`;
 
+// The APOD API expects dates as YYMMDD
 const formatDate = (date) => {
-  const year = date.getFullYear();
+  const year = twoDigits(date.getFullYear() % 100);
   const month = twoDigits(date.getMonth() + 1);
   const day = twoDigits(date.getDate());
 
-  return `${year}-${month}-${day}`;
-}
+  return `${year}${month}${day}`;
+};
 
-const msInADay = 864e5;
+// 'YYYY-MM-DD' -> local date (new Date(string) would give UTC midnight)
+const parseDate = (string) => {
+  const [year, month, day] = string.split('-').map(Number);
 
-const getNextDay = (date) => new Date(+date + msInADay);
-const getPrevDay = (date) => new Date(date - msInADay);
+  return new Date(year, month - 1, day);
+};
 
-const today = new Date();
-const yesterday = getNextDay(today);
+const shiftDay = (date, days) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+const getNextDay = (date) => shiftDay(date, 1);
+const getPrevDay = (date) => shiftDay(date, -1);
 
 const convertDateToString = (date) =>
   date.toLocaleDateString('en-US', {
@@ -24,17 +30,8 @@ const convertDateToString = (date) =>
     day: 'numeric'
   });
 
-const isToday = (date) => {
-  const _today = new Date();
-
-  return _today.getFullYear() === date.getFullYear() &&
-    _today.getMonth() === date.getMonth() &&
-    _today.getDate() === date.getDate();
-}
-
 export {
-  twoDigits, formatDate,
-  today, yesterday, msInADay,
+  formatDate, parseDate,
   getPrevDay, getNextDay,
-  isToday, convertDateToString
+  convertDateToString
 };

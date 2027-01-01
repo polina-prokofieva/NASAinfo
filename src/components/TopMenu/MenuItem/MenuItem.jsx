@@ -12,7 +12,7 @@ const MenuItem = ({ name, path, rendered }) => {
 
   return (
     <li className={ classes }>
-      <NavLink to={path} activeClassName={styles.selected}>
+      <NavLink to={path} className={({ isActive }) => isActive ? styles.selected : undefined}>
         <span>{name}</span>
       </NavLink>
     </li>

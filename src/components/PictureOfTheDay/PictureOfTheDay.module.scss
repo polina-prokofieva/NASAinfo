@@ -24,10 +24,17 @@
     overflow: hidden;
   }
 
-  img {
+  img,
+  iframe,
+  video {
     width: 100%;
     height: 100%;
+    border: none;
     object-fit: cover;
+  }
+
+  video {
+    object-fit: contain;
   }
 
   .description {
@@ -46,7 +53,7 @@
 
     article {
       max-height: 325px;
-      overflow: hidden;
+      overflow-y: auto;
     }
 
     p {
@@ -62,36 +69,6 @@
       }
     }
   }
-
-  .currentDate {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
-    margin: 10px 0 20px;
-    text-align: right;
-    font-size: 1.4rem;
-    line-height: 1.4rem;
-    color: peru;
-
-    .today {
-      width: 180px;
-      margin: 3px 0 0;
-      font-size: 1.5rem;
-      text-align: center;
-    }
-
-    .yesterday,
-    .tomorrow {
-      width: 16px;
-      padding: 0 7px;
-
-      &:hover {
-        cursor: pointer;
-        opacity: 0.9;
-      }
-    }
-  }
 }
 
 @media (min-width: 1330px) {
@@ -103,36 +80,41 @@
   }
 }
 
+@media (min-width: 741px) {
+  .PictureOfTheDay .video {
+    flex: 0 0 30vw;
+    align-self: flex-start;
+    aspect-ratio: 16 / 9;
+  }
+}
+
 @media (max-width: 740px) {
   .PictureOfTheDay {
+    height: auto;
+
     .image {
-      padding-top: 3vw;
+      flex: 0 0 auto;
+      width: 90vw;
+      max-width: none;
+      margin: 10px 0 20px;
     }
 
-    .image,
     img {
-      width: 70vw;
-      margin-bottom: 20px;
+      height: auto;
+      max-height: 70vh;
+    }
+
+    .video {
+      aspect-ratio: 16 / 9;
     }
 
     .description {
       padding: 0 4vw;
-      width: 100vw;
-      background: linear-gradient(
-        0,
-        rgba(51, 51, 51, 0.9) 0%,
-        rgba(51, 51, 51, 0.1) 100%
-      );
-    }
-  }
-}
+      width: 100%;
 
-@media (max-width: 350px) {
-  .PictureOfTheDay {
-    .image,
-    img {
-      width: 90vw;
-      border: none;
+      article {
+        max-height: none;
+      }
     }
   }
 }

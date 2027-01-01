@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import TopMenu from "../TopMenu/TopMenu";
 import ErrorBoundry from '../ErrorBoundry/ErrorBoundry';
 import { routes } from '../../routes';
@@ -14,13 +14,15 @@ const App = () => {
             <TopMenu/>
           </header>
 
-          { routes.map(({ name, component: C, getData, ...otherProps }, ind) => (
-            <Route
-              { ...otherProps }
-              key={`${name}-${ind}`}
-              render={(props) => <C { ...props } getData={getData} />}
-            />
-          )) }
+          <Routes>
+            { routes.map(({ path, component: C, getData }) => (
+              <Route
+                key={path}
+                path={path}
+                element={<C getData={getData} />}
+              />
+            )) }
+          </Routes>
 
         </Router>
       </div>

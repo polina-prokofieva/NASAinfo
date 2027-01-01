@@ -1,73 +1,47 @@
-import React, { useContext, useMemo } from 'react';
+import React from 'react';
 import withData from '../hoc-helpers/withData';
 import classNames from 'classnames';
 import withRenderAnimation from '../hoc-helpers/withRenderAnimation';
-import { isVideoContent, isHTMLContent, videoAttrs } from '../../utils/common';
-import { isToday, convertDateToString } from '../../utils/dateUtils';
-import { SwitchDayContext } from '../Pages/HomePage/HomePage';
 import styles from './PictureOfTheDay.module.scss';
 
 const PictureOfTheDay = ({ data, rendered }) => {
-  const { url } = data;
-
-  const isVideo = useMemo(() => isVideoContent(url), [url]); 
-  const isHTML = useMemo(() => isHTMLContent(url), [url]); 
-
-  const viewProps = { ...data, isVideo, isHTML };
+  const {
+    title, explanation, permalink, imageUrl, hdUrl, embedUrl, videoUrl
+  } = data;
 
   const classes = classNames({
     [styles.PictureOfTheDay]: true,
     [styles.rendered]: rendered
   });
-  
+
+  const isVideo = Boolean(embedUrl || videoUrl);
+
   return (
     <section className={classes}>
-      <PictureOfTheDayView { ...viewProps } />
-    </section>
-  );
-};
-
-const PictureOfTheDayView = ({
-  url,
-  hdurl,
-  title,
-  explanation,
-  isVideo,
-  isHTML
-}) => {
-  const { date, toPrevDay, toNextDay } = useContext(SwitchDayContext);
-
-  const graphic = isVideo ?
-    <iframe { ...videoAttrs } src={`${url}&controls=0`} /> :
-    <img alt={title} src={url} />;
-
-  const next = !isToday(date) ?
-    <span className={ styles.tomorrow } onClick={ toNextDay }>▶</span> :
-    <span className={ styles.tomorrow }>&nbsp;</span>
-
-  return (
-    <>
-      { !isHTML && <figure className={styles.image}>
-        { graphic }
+      { (isVideo || imageUrl) && <figure className={classNames(styles.image, { [styles.video]: isVideo })}>
+        { embedUrl && <iframe
+          title={title}
+          src={embedUrl}
+          allow="encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        /> }
+        { !embedUrl && videoUrl && <video src={videoUrl} controls /> }
+        { imageUrl && <img alt={title} src={imageUrl} /> }
       </figure> }
       <div className={styles.description}>
-        <div className={styles.currentDate}>
-          <span className={styles.yesterday} onClick={toPrevDay}>◀</span>
-          <span className={styles.today}>{ convertDateToString(date) }</span>
-          { next }
-        </div>
-        <article className={styles.headerAndText}>
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.text}>{explanation}</p>
+        <article tabIndex="0" aria-label={title}>
+          <h2>{title}</h2>
+          <p>{explanation}</p>
         </article>
-        <p className="download">
-          { !isVideo && !isHTML &&
-            <a href={hdurl} target="_blank" rel="noopener noreferrer">Download HD</a>
-          }&nbsp;
-          { isHTML && <a href={url} target="_blank">Go to picture of the day</a>}
+        <p className={styles.download}>
+          { hdUrl ?
+            <a href={hdUrl} target="_blank" rel="noopener noreferrer">Download HD</a> :
+            <a href={permalink} target="_blank" rel="noopener noreferrer">Go to picture of the day</a>
+          }
         </p>
       </div>
-    </>
+    </section>
   );
 };
 

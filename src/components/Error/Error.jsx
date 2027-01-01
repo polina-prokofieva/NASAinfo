@@ -1,7 +1,7 @@
 import React from 'react';
 import './Error.scss';
 
-const Error = (error) => {
+const Error = () => {
   return (
     <div className="error">
       <h5>Ooops...</h5>

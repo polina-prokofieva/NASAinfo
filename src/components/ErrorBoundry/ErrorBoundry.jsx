@@ -7,9 +7,9 @@ export default class ErrorBoundry extends Component {
     hasError: false
   };
 
-  componentDidCatch() {
-    this.setState({ hasError: true });
-  };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
 
   render () {
     return this.state.hasError ? <Error /> : this.props.children;
